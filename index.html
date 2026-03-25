@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EkoTizim 2026 - O'zbekiston va dunyo ekotizimini saqlash uchun sun'iy intellekt, katta ma'lumotlar va jamoaviy harakat platformasi.">
+    <meta name="keywords" content="ekologiya, tabiat, qorsovog'i, lola, aral, o'rmon, qayta ishlash, AI, monitoring">
+    <meta name="author" content="Azizbek Botirov">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2ecc71">
+   <link rel="shortcut icon" href="/img/image copy.png" type="image/png">
+    <title>EcoSystem</title>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ekotizim.uz/">
+    <meta property="og:title" content="EkoTizim 2026 - Global Ekologik Platforma">
+    <meta property="og:description" content="Tabiatni asrash – bizning burchimiz. goya va texnologiya yordamida ekotizimni tiklaymiz.">
+    <meta property="og:image" content="https://ekotizim.uz/og-image.jpg">
+    <meta property="og:locale" content="uz_UZ">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EkoTizim 2026 - Global Ekologik Platforma">
+    <meta name="twitter:description" content="Tabiatni asrash – bizning burchimiz. Tajriba va katta ma'lumotlar yordamida ekotizimni tiklaymiz.">
+    <meta name="twitter:image" content="https://ekotizim.uz/twitter-image.jpg">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap" as="style">
+    <link rel="preload" href="main.css" as="style">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="EkoTizim">
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="main.css">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "EkoTizim 2026",
+      "url": "https://ekotizim.uz",
+      "logo": "https://ekotizim.uz/logo.png",
+      "description": "Global ekologik platforma - tabiatni saqlash uchun goya va texnologiya",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "guliston ko'chasi, 27-uy",
+        "addressLocality": "Surxandaryo",
+        "addressCountry": "UZ"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+998-71-200-00-00",
+        "contactType": "customer service",
+        "email": "azizbekbotirov811@gmail.com"
+      }
+    }
+    </script>
+    
+    <!-- Inline Critical CSS for Above-the-Fold -->
+    <style>
+        /* Critical CSS - Above the fold */
+        .scroll-progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#2e7d32,#66bb6a,#43a047);z-index:10000;width:0%;transition:width .1s}
+        #particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+        #preloader{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#2e7d32,#27ae60);z-index:9999;display:flex;justify-content:center;align-items:center;color:#fff}
+        .eco-spinner{position:relative;width:100px;height:100px;margin-bottom:20px}
+        .eco-spinner i{position:absolute;font-size:40px;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff}
+        .spin-1{animation:spin 3s linear infinite;color:#f1c40f}
+        .spin-2{animation:spin-reverse 4s linear infinite;color:#2980b9}
+        .spin-3{animation:spin 2s linear infinite;color:#e74c3c}
+        @keyframes spin{100%{transform:translate(-50%,-50%) rotate(360deg)}}
+        @keyframes spin-reverse{100%{transform:translate(-50%,-50%) rotate(-360deg)}}
+        .progress-track{width:200px;height:6px;background:rgba(255,255,255,.3);border-radius:10px;overflow:hidden;margin-top:15px}
+        .progress-fill{height:100%;width:0%;background:#fff;border-radius:10px;animation:loadAnim 3s ease-in-out forwards}
+        .loading-percent{margin-top:10px;font-weight:700;font-size:1.2rem}
+        @keyframes loadAnim{0%{width:0}100%{width:100%}}
+        .skip-link{position:absolute;top:-40px;left:0;background:#2e7d32;color:#fff;padding:8px 16px;z-index:10001;text-decoration:none;font-weight:600;border-radius:0 0 8px 8px;transition:top .3s}
+        .skip-link:focus{top:0}
+        /* Enhanced Back to Top */
+        .back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:linear-gradient(135deg,#2e7d32,#66bb6a);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;opacity:0;visibility:hidden;transition:all .3s ease;z-index:999;box-shadow:0 4px 15px rgba(46,125,50,.4)}
+        .back-to-top.visible{opacity:1;visibility:visible}
+        .back-to-top:hover{transform:translateY(-5px);box-shadow:0 6px 20px rgba(46,125,50,.6)}
+        /* Cookie Consent */
+        .cookie-consent{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;padding:20px;z-index:9998;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;box-shadow:0 -4px 20px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .5s ease}
+        .cookie-consent.show{transform:translateY(0)}
+        .cookie-consent p{margin:0;flex:1;min-width:250px}
+        .cookie-consent button{background:#fff;color:#2e7d32;border:none;padding:10px 25px;border-radius:25px;cursor:pointer;font-weight:600;transition:transform .2s}
+        .cookie-consent button:hover{transform:scale(1.05)}
+        /* Notification */
+        .notification-container{position:fixed;top:100px;right:20px;z-index:9997;max-width:350px}
+        .notification{background:#fff;border-left:4px solid #2e7d32;padding:15px 20px;margin-bottom:10px;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.15);display:flex;align-items:center;gap:12px;animation:slideIn .3s ease;transform:translateX(400px)}
+        .notification.show{transform:translateX(0)}
+        @keyframes slideIn{to{transform:translateX(0)}}
+        .notification.success{border-left-color:#43a047}
+        .notification.warning{border-left-color:#fb8c00}
+        .notification.error{border-left-color:#e53935}
+        /* Weather Widget */
+        .weather-widget{position:fixed;top:100px;right:20px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);z-index:998;display:flex;align-items:center;gap:10px;transform:translateX(400px);transition:transform .3s ease}
+        .weather-widget.visible{transform:translateX(0)}
+        .weather-icon{font-size:2rem;color:#ffb300}
+        .weather-info h4{margin:0;font-size:1.2rem;color:#2e7d32}
+        .weather-info p{margin:0;font-size:.9rem;color:#666}
+        /* Scroll Reveal */
+        .reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        /* Eco Calculator Button */
+        .eco-calculator-btn{position:fixed;bottom:100px;right:30px;background:linear-gradient(135deg,#ffb300,#ff6f00);color:#fff;border:none;padding:15px 25px;border-radius:30px;cursor:pointer;font-weight:600;z-index:997;box-shadow:0 4px 15px rgba(255,179,0,.4);transition:all .3s;display:flex;align-items:center;gap:8px}
+        .eco-calculator-btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,179,0,.6)}
+        /* Print Styles */
+        @media print{
+            .main-navbar,.main-footer,.back-to-top,.weather-widget,.eco-calculator-btn,.notification-container,.cookie-consent,#preloader,#particle-canvas{display:none!important}
+            body{background:#fff;color:#000}
+            .page-section{display:block!important}
+        }
+        /* Reduced Motion */
+        @media (prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Asosiy kontentga o'tish</a>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+    
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- 1. COMPLEX LOADING SCREEN -->
+    <div id="preloader" role="status" aria-live="polite">
+        <div class="loader-content">
+            <div class="eco-spinner" aria-hidden="true">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                <i class="fa-solid fa-leaf spin-1" aria-hidden="true"></i>
+                <i class="fa-solid fa-leaf spin-2" aria-hidden="true"></i>
+                <i class="fa-solid fa-leaf spin-3" aria-hidden="true"></i>
+            </div>
+            <h2>EkoTizim 2026</h2>
+            <p>Tizim yuklanmoqda... Ma'lumotlar bazasi sinxronlashtirilmoqda</p>
+            <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="loading-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app" style="display: none; opacity: 0; transition: opacity 1s ease;">
+        
+        <!-- NAVIGATION BAR -->
+        <nav class="main-navbar" role="navigation" aria-label="Asosiy navigatsiya">
+            <div class="container nav-container">
+                <div class="logo-box">
+                    <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                    <a href="#" onclick="navigate('home')" style="color:inherit;text-decoration:none">
+                        <span>Eko<span class="highlight">Tizim</span></span>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="#" class="nav-link active" data-page="home" role="menuitem" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> <span data-key="nav_home">Bosh Sahifa</span></a></li>
+                    <li role="none"><a href="#" class="nav-link" data-page="catalog" role="menuitem"><i class="fa-solid fa-book-open" aria-hidden="true"></i> <span data-key="nav_catalog">Ensiklopediya</span></a></li>
+                    <li role="none"><a href="#" class="nav-link" data-page="map" role="menuitem"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> <span data-key="nav_map">Interaktiv Xarita</span></a></li>
+                    <li role="none"><a href="#" class="nav-link" data-page="ai-lab" role="menuitem"><i class="fa-solid fa-microchip" aria-hidden="true"></i> <span data-key="nav_ai">AI Laboratoriya</span></a></li>
+                    <li role="none"><a href="#" class="nav-link" data-page="blog" role="menuitem"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> <span data-key="nav_blog">Yangiliklar</span></a></li>
+                    <li role="none"><a href="#" class="nav-link" data-page="contact" role="menuitem"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-key="nav_contact">Aloqa</span></a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button id="lang-toggle" class="btn-icon" title="Tilni o'zgartirish" aria-label="Tilni o'zgartirish">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i> <span>UZ</span>
+                    </button>
+                    <button id="theme-toggle" class="btn-icon" title="Rejimni o'zgartirish" aria-label="Tungi/kunduzgi rejim">
+                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <div class="mobile-toggle" role="button" tabindex="0" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT AREA (Dynamic Content) -->
+        <main id="main-content" role="main">
+            
+            <!-- ================= HOME PAGE ================= -->
+            <section id="page-home" class="page-section active" aria-labelledby="home-heading">
+                <header class="hero-header">
+                    <div class="hero-bg"></div>
+                    <!-- Video Background Overlay -->
+                    <div class="video-overlay" aria-hidden="true"></div>
+                    <div class="container hero-content">
+                        <span class="badge reveal" data-key="hero_badge">Kelajak Texnologiyasi</span>
+                        <h1 class="reveal" id="home-heading" data-key="hero_title">Tabiatni Asrash – Bizning Burchimiz</h1>
+                        <p class="reveal" data-key="hero_desc">Sun'iy intellekt, katta ma'lumotlar va jamoaviy harakat yordamida O'zbekiston va dunyo ekotizimini tiklaymiz.</p>
+                        
+                        <div class="hero-search-wrapper reveal" role="search">
+                            <label for="hero-search-input" class="visually-hidden">Qidiruv</label>
+                            <input type="search" id="hero-search-input" placeholder="Qidirish:" data-placeholder="search_placeholder" aria-label="Tabiat turlarini qidirish">
+                            <button id="hero-search-btn" aria-label="Qidirish"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+                        </div>
+
+                        <div class="hero-stats reveal" aria-label="Statistika">
+                            <div class="stat-box">
+                                <i class="fa-solid fa-tree" aria-hidden="true"></i>
+                                <div class="num-wrap"><span class="counter" data-target="125000">0</span>+</div>
+                                <span data-key="stat_trees">Ekilgan Daraxtlar</span>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                                <div class="num-wrap"><span class="counter" data-target="850">0</span></div>
+                                <span data-key="stat_species">Noyob Turlar</span>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                <div class="num-wrap"><span class="counter" data-target="45000">0</span>+</div>
+                                <span data-key="stat_users">Faol Foydalanuvchilar</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="features-section" aria-labelledby="features-heading">
+                    <div class="container">
+                        <div class="section-header reveal">
+                            <h2 id="features-heading" data-key="feat_title">Bizning Yechimlar</h2>
+                            <p data-key="feat_desc">Zamonaviy texnologiyalar yordamida ekologik muammolarga yechim.</p>
+                        </div>
+                        <div class="features-grid">
+                            <article class="feature-card reveal">
+                                <div class="icon-box" aria-hidden="true"><i class="fa-solid fa-satellite-dish"></i></div>
+                                <h3 data-key="feat_1_title">Sun'iy Yo'ldosh Monitoringi</h3>
+                                <p data-key="feat_1_desc">O'rmonlarni kesilishini va o'zgarishlarni real vaqtda kuzatish.</p>
+                            </article>
+                            <article class="feature-card reveal">
+                                <div class="icon-box" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+                                <h3 data-key="feat_2_title">AI Ekspert Tizimi</h3>
+                                <p data-key="feat_2_desc">Hayvonlar va o'simliklarni avtomatik aniqlash va tahlil qilish.</p>
+                            </article>
+                            <article class="feature-card reveal">
+                                <div class="icon-box" aria-hidden="true"><i class="fa-solid fa-recycle"></i></div>
+                                <h3 data-key="feat_3_title">Chiqindilarni Boshqarish</h3>
+                                <p data-key="feat_3_desc">Aqlli konteynerlar va qayta ishlash jarayonlarini optimallashtirish.</p>
+                            </article>
+                            <article class="feature-card reveal">
+                                <div class="icon-box" aria-hidden="true"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+                                <h3 data-key="feat_4_title">Iqlim Bashorati</h3>
+                                <p data-key="feat_4_desc">Katta ma'lumotlar asosida iqlim o'zgarishini oldindan bashorat qilish.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW: Eco Impact Calculator Section -->
+                <section class="eco-impact-section reveal" aria-labelledby="calculator-heading">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 id="calculator-heading">Sizning Ekologik Iziniz</h2>
+                            <p>Kundalik odatlaringizni o'zgartirib, tabiatga qancha foyda keltirishingiz mumkinligini hisoblang</p>
+                        </div>
+                        <div class="calculator-grid">
+                            <div class="calculator-card">
+                                <h3><i class="fa-solid fa-car" aria-hidden="true"></i> Transport</h3>
+                                <label for="transport-distance">Kunlik masofa (km):</label>
+                                <input type="number" id="transport-distance" placeholder="20" value="20" min="0" max="500" aria-describedby="transport-hint">
+                                <small id="transport-hint" class="form-hint">Masalan: 20 km</small>
+                                <label for="transport-type" class="visually-hidden">Transport turi</label>
+                                <select id="transport-type">
+                                    <option value="car">Avtomobil</option>
+                                    <option value="bus">Avtobus</option>
+                                    <option value="bike">Velosiped</option>
+                                    <option value="walk">Piyoda</option>
+                                </select>
+                            </div>
+                            <div class="calculator-card">
+                                <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> Energetika</h3>
+                                <label for="energy-consumption">Oylik elektr iste'moli (kWh):</label>
+                                <input type="number" id="energy-consumption" placeholder="200" value="200" min="0" max="2000">
+                            </div>
+                            <div class="calculator-card">
+                                <h3><i class="fa-solid fa-recycle" aria-hidden="true"></i> Qayta ishlash</h3>
+                                <label for="recycling-habit">Chiqindilarni ajratasizmi?</label>
+                                <select id="recycling-habit">
+                                    <option value="no">Yo'q</option>
+                                    <option value="sometimes">Ba'zan</option>
+                                    <option value="yes">Ha, doimo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="calculate-btn" onclick="calculateEcoImpact()" aria-label="Ekologik izni hisoblash">
+                            <i class="fa-solid fa-calculator" aria-hidden="true"></i> Hisoblash
+                        </button>
+                        <div id="eco-result" class="eco-result hidden" role="region" aria-live="polite">
+                            <!-- Results will appear here -->
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gallery-preview" aria-labelledby="gallery-heading">
+                    <div class="container">
+                        <div class="section-header white reveal">
+                            <h2 id="gallery-heading" data-key="gal_title">Tabiat Mo'jizalari</h2>
+                        </div>
+                        <div class="swiper main-swiper reveal" role="region" aria-label="Tabiat galereyasi" aria-roledescription="carousel">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide" role="group" aria-roledescription="slide">
+                                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Yashil o'rmon" loading="lazy" width="800" height="600">
+                                </div>
+                                <div class="swiper-slide" role="group" aria-roledescription="slide">
+                                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=80" alt="Tog' manzarasi" loading="lazy" width="800" height="600">
+                                </div>
+                                <div class="swiper-slide" role="group" aria-roledescription="slide">
+                                    <img src="https://images.unsplash.com/photo-1501854140884-074cf2b2c3af?auto=format&fit=crop&w=800&q=80" alt="Daryo" loading="lazy" width="800" height="600">
+                                </div>
+                                <div class="swiper-slide" role="group" aria-roledescription="slide">
+                                    <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80" alt="Archazor" loading="lazy" width="800" height="600">
+                                </div>
+                                <div class="swiper-slide" role="group" aria-roledescription="slide">
+                                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Quyosh botishi" loading="lazy" width="800" height="600">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination" role="tablist" aria-label="Galereya sahifalari"></div>
+                            <button class="swiper-button-prev" aria-label="Oldingi rasm"></button>
+                            <button class="swiper-button-next" aria-label="Keyingi rasm"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW: Quick Actions Section -->
+                <section class="quick-actions reveal" aria-labelledby="actions-heading">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 id="actions-heading">Tezkor Harakatlar</h2>
+                        </div>
+                        <div class="actions-grid" role="group" aria-label="Tezkor harakatlar">
+                            <button class="action-btn" onclick="showNotification('Daraxt ekish loyihasiga qo\'shildingiz!', 'success')" aria-label="Daraxt ekish loyihasiga qo'shilish">
+                                <i class="fa-solid fa-tree" aria-hidden="true"></i>
+                                <span>Daraxt Ekish</span>
+                            </button>
+                            <button class="action-btn" onclick="showNotification('Tozalash tadbiriga yozildingiz!', 'success')" aria-label="Hudud tozalash tadbiriga yozilish">
+                                <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                                <span>Hudud Tozalash</span>
+                            </button>
+                            <button class="action-btn" onclick="showNotification('Ko\'ngilli sifatida ro\'yxatdan o\'tdingiz!', 'success')" aria-label="Ko'ngilli bo'lish">
+                                <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+                                <span>Ko'ngilli Bo'lish</span>
+                            </button>
+                            <button class="action-btn" onclick="showNotification('Malumot muvaffaqiyatli yuborildi!', 'success')" aria-label="Tabiat surati yuborish">
+                                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                <span>Surat Yuborish</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW: Testimonials Section -->
+                <section class="testimonials-section reveal" aria-labelledby="testimonials-heading">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 id="testimonials-heading">Foydalanuvchilar Fikri</h2>
+                        </div>
+                        <div class="testimonials-grid">
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-avatar" aria-hidden="true">👤</div>
+                                <p>"EkoTizim yordamida Qorsovog'i haqida ko'p narsa o'rgandim. Juda foydali platforma!"</p>
+                                <footer>— <cite>Aziza, Toshkent</cite></footer>
+                            </blockquote>
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-avatar" aria-hidden="true">👤</div>
+                                <p>"AI laboratoriyasi ajoyib! Har qanday savolga tez va aniq javob beradi."</p>
+                                <footer>— <cite>Botir, Samarqand</cite></footer>
+                            </blockquote>
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-avatar" aria-hidden="true">👤</div>
+                                <p>"Ekologik izimni hisoblab, odatlarimni o'zgartirdim. Rahmat EkoTizim!"</p>
+                                <footer>— <cite>Malika, Buxoro</cite></footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW: Partners Section -->
+                <section class="partners-section reveal" aria-labelledby="partners-heading">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 id="partners-heading">Hamkorlarimiz</h2>
+                        </div>
+                        <div class="partners-grid">
+                            <div class="partner-logo" aria-label="O'zbekiston Ekologiya Qo'mitasi">
+                                <img src="https://via.placeholder.com/150x80?text=EcoCommittee" alt="Hamkor logotipi" loading="lazy" width="150" height="80">
+                            </div>
+                            <div class="partner-logo" aria-label="UNEP">
+                                <img src="https://via.placeholder.com/150x80?text=UNEP" alt="Hamkor logotipi" loading="lazy" width="150" height="80">
+                            </div>
+                            <div class="partner-logo" aria-label="WWF">
+                                <img src="https://via.placeholder.com/150x80?text=WWF" alt="Hamkor logotipi" loading="lazy" width="150" height="80">
+                            </div>
+                            <div class="partner-logo" aria-label="IT Park Uzbekistan">
+                                <img src="https://via.placeholder.com/150x80?text=ITPark" alt="Hamkor logotipi" loading="lazy" width="150" height="80">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ================= CATALOG PAGE ================= -->
+            <section id="page-catalog" class="page-section" aria-labelledby="catalog-heading">
+                <div class="container page-header reveal">
+                    <h1 id="catalog-heading" data-key="cat_title">Tabiat Ensiklopediyasi</h1>
+                    <p data-key="cat_desc">500+ dan ortiq o'simlik va hayvon turlari haqida batafsil ma'lumot.</p>
+                </div>
+                <div class="container catalog-layout">
+                    <aside class="filters-sidebar reveal" aria-label="Filtrlar paneli">
+                        <h3 data-key="filter_title">Filtrlar</h3>
+                        <div class="filter-group">
+                            <label for="type-filter" data-key="filter_type">Turi bo'yicha:</label>
+                            <select id="type-filter">
+                                <option value="all" data-key="opt_all">Barchasi</option>
+                                <option value="flora" data-key="opt_flora">O'simliklar (Flora)</option>
+                                <option value="fauna" data-key="opt_fauna">Hayvonlar (Fauna)</option>
+                                <option value="birds" data-key="opt_birds">Qushlar</option>
+                                <option value="reptiles" data-key="opt_reptiles">Sudralib yuruvchilar</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="status-filter" data-key="filter_status">Holati:</label>
+                            <select id="status-filter">
+                                <option value="all" data-key="opt_all">Barchasi</option>
+                                <option value="endangered" data-key="opt_endangered">Xavf ostida</option>
+                                <option value="stable" data-key="opt_stable">Barqaror</option>
+                                <option value="recovering" data-key="opt_recovering">Tiklanmoqda</option>
+                            </select>
+                        </div>
+                        <div class="search-mini" role="search">
+                            <label for="catalog-search" class="visually-hidden">Ensiklopediyada qidirish</label>
+                            <input type="search" id="catalog-search" placeholder="Nomini yozing..." aria-label="Tabiat turini qidirish">
+                        </div>
+                        <!-- NEW: Sort Options -->
+                        <div class="filter-group">
+                            <label for="sort-filter">Saralash:</label>
+                            <select id="sort-filter">
+                                <option value="name-asc">Nomi (A-Z)</option>
+                                <option value="name-desc">Nomi (Z-A)</option>
+                                <option value="popular">Ommabop</option>
+                                <option value="recent">Yangi qo'shilgan</option>
+                            </select>
+                        </div>
+                        <!-- NEW: View Toggle -->
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid" aria-label="Grid ko'rinish" aria-pressed="true">
+                                <i class="fa-solid fa-th-large" aria-hidden="true"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" aria-label="Ro'yxat ko'rinish" aria-pressed="false">
+                                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </aside>
+                    
+                    <div class="catalog-grid" id="catalog-grid" role="list" aria-label="Tabiat turlari ro'yxati">
+                        <!-- Skeleton Loading -->
+                        <div class="skeleton-loader" aria-hidden="true">
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal for Details -->
+                <div id="item-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                    <div class="modal-content">
+                        <button class="close-modal" aria-label="Modalni yopish">&times;</button>
+                        <div class="modal-body" id="modal-body-content">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MAP PAGE ================= -->
+            <section id="page-map" class="page-section" aria-labelledby="map-heading">
+                <div class="container page-header reveal">
+                    <h1 id="map-heading" data-key="map_title">Global Ekotizim Xaritasi</h1>
+                    <p data-key="map_desc">Real vaqt rejimida qo'riqxona va milliy bog'larni kuzating.</p>
+                </div>
+                <div class="map-wrapper">
+                    <div id="eco-map" role="application" aria-label="Interaktiv ekologik xarita"></div>
+                    <div class="map-legend" role="region" aria-label="Xarita legendasi">
+                        <h4>Legend</h4>
+                        <div class="legend-item"><span class="dot green" aria-hidden="true"></span> Milliy Bog'</div>
+                        <div class="legend-item"><span class="dot blue" aria-hidden="true"></span> Suv Havzasi</div>
+                        <div class="legend-item"><span class="dot red" aria-hidden="true"></span> Xavf Ostida</div>
+                    </div>
+                    <!-- NEW: Map Controls -->
+                    <div class="map-controls" role="toolbar" aria-label="Xarita boshqaruvlari">
+                        <button onclick="centerMap('uzbekistan')" class="map-control-btn" aria-label="O'zbekistonga markazlash">
+                            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> O'zbekiston
+                        </button>
+                        <button onclick="toggleLayer('forests')" class="map-control-btn" aria-label="O'rmonlar qatlamini yoqish/o'chirish">
+                            <i class="fa-solid fa-tree" aria-hidden="true"></i> O'rmonlar
+                        </button>
+                        <button onclick="toggleLayer('water')" class="map-control-btn" aria-label="Suv havzalari qatlamini yoqish/o'chirish">
+                            <i class="fa-solid fa-water" aria-hidden="true"></i> Suv
+                        </button>
+                        <button onclick="toggleFullscreenMap()" class="map-control-btn" aria-label="To'liq ekran rejimi">
+                            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= AI LAB PAGE ================= -->
+            <section id="page-ai-lab" class="page-section" aria-labelledby="ai-heading">
+                <div class="container page-header reveal">
+                    <h1 id="ai-heading" data-key="ai_title">AI Laboratoriya</h1>
+                    <p data-key="ai_desc">Sun'iy intellekt bilan suhbatlashing va tabiat sirrini oching.</p>
+                </div>
+                <div class="container ai-interface">
+                    <div class="chat-window" id="ai-chat-window" role="log" aria-live="polite" aria-label="AI chat suhbati">
+                        <div class="message bot">
+                            <div class="msg-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+                            <div class="msg-text">Salom! Men EcoAI 2026 man. Menga istalgan hayvon yoki o'simlik haqida savol bering, men batafsil ma'lumot beraman.</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area" role="form" aria-label="AI ga savol yuborish">
+                        <!-- NEW: Quick Suggestions -->
+                        <div class="quick-suggestions" role="group" aria-label="Tezkor savollar">
+                            <button onclick="sendQuickQuestion('Qorsovog\'i haqida ma\'lumot bering')" aria-label="Qorsovog'i haqida savol">Qorsovog'i</button>
+                            <button onclick="sendQuickQuestion('Orol fojiasi')" aria-label="Orol fojiasi haqida savol">Orol fojiasi</button>
+                            <button onclick="sendQuickQuestion('Qizil kitob')" aria-label="Qizil kitob haqida savol">Qizil kitob</button>
+                            <button onclick="sendQuickQuestion('Iqlim o\'zgarishi')" aria-label="Iqlim o'zgarishi haqida savol">Iqlim</button>
+                        </div>
+                        <label for="ai-input" class="visually-hidden">Savolingizni yozing</label>
+                        <input type="text" id="ai-input" placeholder="Savolingizni yozing... (Masalan: Qorsovog'i qayerda yashaydi?)" aria-label="AI ga savol yozish">
+                        <button id="ai-send" aria-label="Savolni yuborish"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                    </div>
+                    <!-- NEW: AI Capabilities -->
+                    <div class="ai-capabilities reveal">
+                        <h3>Men nima qila olaman?</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Hayvonlar va o'simliklar haqida ma'lumot</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ekologik maslahatlar</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> O'zbekiston tabiati haqida faktlar</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Qayta ishlash bo'yicha tavsiyalar</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= BLOG PAGE ================= -->
+            <section id="page-blog" class="page-section" aria-labelledby="blog-heading">
+                <div class="container page-header reveal">
+                    <h1 id="blog-heading" data-key="blog_title">Ekologik Yangiliklar</h1>
+                    <p data-key="blog_desc">So'nggi tadqiqotlar, loyihalar va tabiat haqidagi hikoyalar.</p>
+                </div>
+                <div class="container blog-grid" id="blog-grid" role="list" aria-label="Yangiliklar ro'yxati">
+                    <!-- JS generates blog posts -->
+                </div>
+                <!-- NEW: Load More Button -->
+                <div class="load-more-container">
+                    <button class="load-more-btn" onclick="loadMorePosts()" aria-label="Ko'proq yangiliklar yuklash">
+                        <i class="fa-solid fa-spinner" aria-hidden="true"></i> Ko'proq yuklash
+                    </button>
+                </div>
+                <!-- NEW: Newsletter Signup -->
+                <div class="blog-newsletter reveal">
+                    <h3>Yangiliklardan xabardor bo'ling</h3>
+                    <p>Eng so'nggi ekologik yangiliklarni email orqali oling</p>
+                    <form class="newsletter-form" onsubmit="subscribeBlogNewsletter(event)">
+                        <label for="blog-email" class="visually-hidden">Email manzilingiz</label>
+                        <input type="email" id="blog-email" placeholder="Email..." required aria-label="Email manzil">
+                        <button type="submit" aria-label="Obuna bo'lish">Obuna bo'lish</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ================= CONTACT PAGE ================= -->
+            <section id="page-contact" class="page-section" aria-labelledby="contact-heading">
+                <div class="container page-header reveal">
+                    <h1 id="contact-heading" data-key="contact_title">Biz bilan Bog'laning</h1>
+                    <p data-key="contact_desc">Ko'ngilli bo'lish yoki hamkorlik uchun xabar qoldiring.</p>
+                </div>
+                <div class="container contact-wrapper">
+                    <div class="contact-info reveal" itemscope itemtype="https://schema.org/Organization">
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <div>
+                                <h4>Manzil</h4>
+                                <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                                    <span itemprop="addressLocality">Toshkent sh.</span>, 
+                                    <span itemprop="streetAddress">Amir Temur ko'chasi, 108-uy</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p><a href="tel:+998712000000" itemprop="telephone">+998 71 200 00 00</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:info@ekotizim.uz" itemprop="email">info@ekotizim.uz</a></p>
+                            </div>
+                        </div>
+                        <!-- NEW: Working Hours -->
+                        <div class="info-item">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                            <div>
+                                <h4>Ish vaqti</h4>
+                                <p itemprop="openingHours" content="Mo-Fr 09:00-18:00">Dushanba - Juma: 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                        <!-- NEW: Social Media -->
+                        <div class="social-media-links" role="navigation" aria-label="Ijtimoiy tarmoqlar">
+                            <a href="#" class="social-link" aria-label="Telegram" itemprop="sameAs"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram" itemprop="sameAs"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="#" class="social-link" aria-label="Facebook" itemprop="sameAs"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                            <a href="#" class="social-link" aria-label="YouTube" itemprop="sameAs"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+                        <div class="form-group">
+                            <label for="contact-name">Ism Familiya <span aria-hidden="true">*</span></label>
+                            <input type="text" id="contact-name" name="name" required minlength="2" maxlength="50" pattern="[\p{L}\s'-]+" aria-describedby="name-hint">
+                            <small id="name-hint" class="form-hint">Faqat harflar, bo'shliq, tire va apostrof</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email <span aria-hidden="true">*</span></label>
+                            <input type="email" id="contact-email" name="email" required aria-describedby="email-hint">
+                            <small id="email-hint" class="form-hint">example@email.com</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Mavzu</label>
+                            <select id="contact-subject" name="subject">
+                                <option value="general">Umumiy savol</option>
+                                <option value="volunteer">Ko'ngilli bo'lish</option>
+                                <option value="partnership">Hamkorlik</option>
+                                <option value="report">Muammo haqida xabar</option>
+                                <option value="other">Boshqa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Xabar <span aria-hidden="true">*</span></label>
+                            <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="1000" aria-describedby="message-counter"></textarea>
+                            <small id="message-counter" class="form-hint">0/1000</small>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="consent" required>
+                                <span>Ma'lumotlarni qayta ishlashga roziman</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Yuborish
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer" role="contentinfo">
+            <div class="container footer-content">
+                <div class="footer-col">
+                    <h3>EkoTizim 2026</h3>
+                    <p data-key="footer_mission">Tabiatni asrash – kelajakni asrash demakdir.</p>
+                    <div class="social-links" role="navigation" aria-label="Footer ijtimoiy tarmoqlar">
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-key="footer_links">Havolalar</h4>
+                    <a href="#" onclick="navigate('home')">Bosh Sahifa</a>
+                    <a href="#" onclick="navigate('catalog')">Ensiklopediya</a>
+                    <a href="#" onclick="navigate('map')">Xarita</a>
+                    <a href="#" onclick="navigate('blog')">Blog</a>
+                    <a href="#" onclick="navigate('contact')">Aloqa</a>
+                    <a href="/privacy">Maxfiylik Siyosati</a>
+                    <a href="/terms">Foydalanish Shartlari</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-key="footer_news">Yangiliklar</h4>
+                    <p>Obuna bo'ling va so'nggi yangiliklardan xabardor bo'ling.</p>
+                    <div class="newsletter" role="form" aria-label="Newsletter obunasi">
+                        <label for="newsletter-email" class="visually-hidden">Email</label>
+                        <input type="email" placeholder="Email..." id="newsletter-email" required aria-label="Newsletter uchun email">
+                        <button onclick="subscribeNewsletter()" aria-label="Obuna bo'lish"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; <time datetime="2026">2026</time> Azizbek Botirov. Barcha huquqlar himoyalangan. | Loyiha rahbari: <span itemprop="name">Aziz</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- NEW ELEMENTS -->
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Tepaga qaytish">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+    
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookieConsent" role="dialog" aria-modal="false" aria-labelledby="cookie-title">
+        <p id="cookie-title">
+            <i class="fa-solid fa-cookie-bite" aria-hidden="true"></i>
+            Biz saytimizdan foydalanishingizni yaxshilash uchun cookie-fayllardan foydalanamiz. 
+            Saytda qolishingiz bilan siz buni qabul qilasiz.
+        </p>
+        <button onclick="acceptCookies()" aria-label="Cookie-larni qabul qilish">Qabul qilish</button>
+    </div>
+    
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- Weather Widget -->
+    <div class="weather-widget" id="weatherWidget" role="complementary" aria-label="Ob-havo ma'lumoti">
+        <div class="weather-icon" aria-hidden="true">
+            <i class="fa-solid fa-sun"></i>
+        </div>
+        <div class="weather-info">
+            <h4 id="weather-temp">24°C</h4>
+            <p id="weather-city">Toshkent</p>
+        </div>
+    </div>
+    
+    <!-- Eco Calculator Floating Button -->
+    <button class="eco-calculator-btn" onclick="scrollToCalculator()" aria-label="Ekologik hisoblagichga o'tish">
+        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+        <span>Eko Hisoblagich</span>
+    </button>
+
+    <!-- Hidden Utility Classes -->
+    <style>
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+        .form-hint {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        /* Testimonials Section */
+        .testimonials-section { padding: 80px 0; background: var(--bg-card); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .testimonial-card {
+            background: var(--bg-body);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+            font-style: italic;
+        }
+        .testimonial-avatar { font-size: 2rem; margin-bottom: 15px; }
+        .testimonial-card footer { margin-top: 15px; font-style: normal; font-weight: 600; color: var(--primary-dark); }
+        .testimonial-card cite { font-style: normal; }
+        
+        /* Partners Section */
+        .partners-section { padding: 60px 0; background: var(--bg-body); }
+        .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; align-items: center; justify-items: center; }
+        .partner-logo { 
+            padding: 15px; 
+            opacity: 0.7; 
+            transition: var(--transition);
+            filter: grayscale(100%);
+        }
+        .partner-logo:hover { 
+            opacity: 1; 
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        .partner-logo img { max-width: 100%; height: auto; }
+        
+        /* View Toggle */
+        .view-toggle { display: flex; gap: 8px; margin-top: 20px; }
+        .view-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg-body);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .view-btn.active, .view-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        /* AI Capabilities */
+        .ai-capabilities {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            margin-top: 20px;
+            border: 1px solid var(--border);
+        }
+        .ai-capabilities h3 { margin-bottom: 15px; color: var(--primary-dark); }
+        .ai-capabilities ul { list-style: none; display: grid; gap: 10px; }
+        .ai-capabilities li { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+        .ai-capabilities li i { color: var(--success); }
+        
+        /* Blog Newsletter */
+        .blog-newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-top: 40px;
+        }
+        .blog-newsletter h3 { margin-bottom: 10px; }
+        .blog-newsletter p { margin-bottom: 20px; opacity: 0.9; }
+        .newsletter-form { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; }
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .newsletter-form button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-form button:hover { transform: translateY(-2px); }
+        
+        /* Checkbox Group */
+        .checkbox-group label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        
+        /* Fullscreen Map */
+        .map-wrapper.fullscreen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 9999;
+            margin: 0;
+            border-radius: 0;
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
+    
+    <!-- Service Worker Registration (PWA) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+    
+    <!-- Analytics Placeholder -->
+    <script>
+        // Google Analytics / Yandex.Metrika placeholder
+        // Replace with your actual tracking code
+        console.log('Analytics initialized');
+    </script>
+
+</body>
+</html>
